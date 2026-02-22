@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On-site Machining — RB Spectra</title>
+    <meta name="description" content="RB Spectra on-site machining: flange resurfacing, pipe cold cutting, hydraulic torquing, gantry milling.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: #050e24;
+            color: #f0f4ff;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            font-size: 15px;
+        }
+
+        h1, h2, h3, nav { font-family: 'Montserrat', sans-serif; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+        /* ── SKIP LINK ── */
+        .skip-link {
+            position: absolute; top: -60px; left: 20px;
+            padding: 10px 20px; background: #ffd008; color: #000;
+            font-weight: 700; text-decoration: none; border-radius: 4px; z-index: 10001;
+        }
+        .skip-link:focus { top: 16px; }
+
+        /* ═══════════════ HEADER ═══════════════ */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 15px 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: 0.3s ease;
+        }
+        header.sticky {
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+        }
+        .logo img { height: 85px; width: auto; transition: 0.3s ease; }
+        header.sticky .logo img { height: 75px; }
+
+        nav { display: flex; gap: 20px; align-items: center; }
+        nav > a, .dropdown > a {
+            color: #fff; text-decoration: none; font-weight: 500; font-size: 0.85rem;
+            transition: color 0.3s ease; white-space: nowrap;
+            position: relative; padding: 10px 0; display: inline-block;
+        }
+        nav > a::after {
+            content: ''; position: absolute; bottom: 8px; left: 0;
+            width: 0; height: 2px; background: #ffd008; transition: width 0.3s ease;
+        }
+        nav > a:hover { color: #ffd008; }
+        nav > a:hover::after { width: 100%; }
+        nav a.active { color: #ffd008; }
+
+        .dropdown { position: relative; }
+        .dropdown > a { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .dropdown > a::before {
+            content: ''; position: absolute; bottom: 8px; left: 0;
+            width: 0; height: 2px; background: #ffd008; transition: width 0.3s ease;
+        }
+        .dropdown > a:hover::before { width: calc(100% - 20px); }
+        .dropdown > a::after { content: '▼'; font-size: 0.6rem; transition: transform 0.3s ease; }
+        .dropdown:hover > a::after { transform: rotate(180deg); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 10px); left: 50%;
+            transform: translateX(-50%);
+            background: #fff; min-width: 280px; border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            overflow: hidden; z-index: 9999;
+        }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .dropdown-menu a {
+            display: block; padding: 12px 20px;
+            color: #1a1a2e; font-weight: 500; font-size: 0.85rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease; text-decoration: none;
+            background: #fff; font-family: 'Nunito', sans-serif;
+        }
+        .dropdown-menu a:last-child { border-bottom: none; }
+        .dropdown-menu a:hover { background: #ffd008; color: #000; padding-left: 30px; font-weight: 600; }
+        .dropdown-menu a.active { color: #ffd008; }
+
+        .btn-rfq {
+            padding: 10px 22px;
+            border: 1.5px solid rgba(255,208,8,0.7);
+            border-radius: 30px;
+            color: #fff !important; font-weight: 600 !important;
+            font-size: 0.82rem; font-family: 'Montserrat', sans-serif;
+            text-decoration: none; transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .btn-rfq::after { display: none !important; }
+        .btn-rfq::before { display: none !important; }
+        .btn-rfq:hover { background: #ffd008; color: #000 !important; border-color: #ffd008; }
+
+        .menu-toggle { display: none; }
+
+        /* ═══════════════ HERO ═══════════════ */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(145deg, #030c20 0%, #071530 45%, #0a1f4a 100%);
+        }
+        .hero-lines {
+            position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(
+                -55deg,
+                rgba(255,208,8,0.025) 0px, rgba(255,208,8,0.025) 1px,
+                transparent 1px, transparent 80px
+            );
+        }
+        .hero-glow {
+            position: absolute;
+            width: 600px; height: 600px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,208,8,0.06) 0%, transparent 70%);
+            top: 50%; left: 50%; transform: translate(-50%, -60%);
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            padding: 0 24px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 12px;
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 4px;
+            text-transform: uppercase; color: #ffd008; margin-bottom: 24px;
+            opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+        }
+        .hero-eyebrow::before,
+        .hero-eyebrow::after { content: ''; display: block; width: 28px; height: 1px; background: #ffd008; }
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 4.5rem);
+            font-weight: 800; line-height: 1.15; color: #fff;
+            margin-bottom: 22px; max-width: 750px;
+            opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+        }
+        .hero h1 em { font-style: normal; color: #ffd008; }
+        .hero-desc {
+            font-size: 1rem; line-height: 1.8;
+            color: rgba(180,210,255,0.78);
+            max-width: 540px; margin-bottom: 40px;
+            opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+        }
+        .hero-btns {
+            display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+            opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+        }
+        .scroll-hint {
+            position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+            z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px;
+            opacity: 0; animation: fadeUp 0.7s 1s forwards;
+        }
+        .scroll-hint span {
+            font-size: 0.6rem; letter-spacing: 2.5px; text-transform: uppercase; color: #7a90b8;
+        }
+        .scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, rgba(255,208,8,0.6), transparent); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── BUTTONS ── */
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 9px;
+            padding: 13px 30px;
+            background: #ffd008; color: #000;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700; font-size: 0.82rem;
+            text-decoration: none; border-radius: 30px;
+            transition: all 0.25s;
+        }
+        .btn-primary:hover { background: #ffe740; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,208,8,0.3); }
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 9px;
+            padding: 13px 30px;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            color: rgba(255,255,255,0.85);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600; font-size: 0.82rem;
+            text-decoration: none; border-radius: 30px;
+            transition: all 0.25s;
+        }
+        .btn-ghost:hover { border-color: rgba(255,208,8,0.5); color: #ffd008; }
+
+        /* ═══════════════ SECTION COMMONS ═══════════════ */
+        .section-eyebrow {
+            font-size: 0.67rem; font-weight: 700; letter-spacing: 3.5px;
+            text-transform: uppercase; color: #ffd008;
+            display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+        }
+        .section-eyebrow::after { content: ''; display: block; width: 32px; height: 1px; background: #ffd008; }
+        .section-title { font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 14px; }
+        .section-body { font-size: 0.92rem; line-height: 1.85; color: rgba(170,200,255,0.72); }
+
+        /* ═══════════════ SERVICES ═══════════════ */
+        .services-sec {
+            padding: 110px 0;
+            background: linear-gradient(180deg, #040e24 0%, #071630 100%);
+        }
+        .services-intro {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            margin-bottom: 50px; gap: 40px; flex-wrap: wrap;
+        }
+        .services-intro .section-body { max-width: 400px; }
+        .services-list { display: flex; flex-direction: column; gap: 2px; }
+
+        .service-row {
+            display: grid; grid-template-columns: 72px 1fr 52px;
+            align-items: start; gap: 28px;
+            padding: 36px 40px;
+            background: rgba(10,22,52,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        .service-row::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+            width: 3px; background: #ffd008;
+            transform: scaleY(0); transform-origin: bottom;
+            transition: transform 0.35s ease;
+        }
+        .service-row:hover { background: rgba(15,28,60,0.8); border-color: rgba(255,208,8,0.12); }
+        .service-row:hover::before { transform: scaleY(1); }
+
+        .svc-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+            color: rgba(255,208,8,0.4); padding-top: 4px;
+        }
+        .svc-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+        .svc-text { font-size: 0.875rem; line-height: 1.8; color: rgba(160,185,240,0.75); }
+        .svc-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+        .svc-tag {
+            padding: 4px 11px;
+            background: rgba(255,208,8,0.06); border: 1px solid rgba(255,208,8,0.2);
+            border-radius: 3px; font-size: 0.68rem; font-weight: 600;
+            color: rgba(255,208,8,0.8);
+        }
+        .svc-icon {
+            width: 44px; height: 44px; flex-shrink: 0;
+            border: 1px solid rgba(255,208,8,0.2); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: #ffd008; font-size: 1rem;
+            background: rgba(255,208,8,0.04); transition: all 0.3s;
+        }
+        .service-row:hover .svc-icon { background: rgba(255,208,8,0.12); border-color: rgba(255,208,8,0.4); }
+
+        /* ═══════════════ CONVENTIONAL ═══════════════ */
+        .conventional-sec {
+            padding: 110px 0;
+            background: linear-gradient(180deg, #071630 0%, #091e45 100%);
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        .conv-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+        .conv-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        .conv-tag {
+            padding: 7px 16px; border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px; font-size: 0.8rem; color: rgba(180,205,255,0.7); transition: all 0.2s;
+        }
+        .conv-tag:hover { border-color: rgba(255,208,8,0.35); color: #ffd008; }
+        .conv-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .conv-card {
+            padding: 26px 22px;
+            background: rgba(10,22,52,0.6); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 8px; transition: all 0.25s;
+        }
+        .conv-card:first-child { grid-column: span 2; }
+        .conv-card:hover { border-color: rgba(255,208,8,0.15); background: rgba(15,28,62,0.7); }
+        .conv-card-icon { font-size: 1.3rem; color: #ffd008; margin-bottom: 12px; }
+        .conv-card-title { font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .conv-card-text { font-size: 0.8rem; line-height: 1.7; color: #7a90b8; }
+
+        /* ═══════════════ SCOPE ═══════════════ */
+        .scope-sec {
+            padding: 110px 0;
+            background: linear-gradient(180deg, #091e45 0%, #04101f 100%);
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        .scope-intro { margin-bottom: 48px; }
+        .scope-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .scope-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 18px 20px;
+            background: rgba(10,22,52,0.5); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 6px; font-size: 0.87rem; color: rgba(180,205,255,0.8);
+            transition: all 0.25s;
+        }
+        .scope-item:hover { border-color: rgba(255,208,8,0.18); background: rgba(15,28,62,0.7); color: #f0f4ff; }
+        .scope-dot { width: 6px; height: 6px; border-radius: 50%; background: #ffd008; flex-shrink: 0; }
+
+        /* ═══════════════ CTA ═══════════════ */
+        .cta-sec {
+            padding: 120px 0;
+            background: linear-gradient(160deg, #04101f 0%, #071530 100%);
+            border-top: 1px solid rgba(255,255,255,0.04);
+            text-align: center;
+        }
+        .cta-sec .section-eyebrow { justify-content: center; }
+        .cta-sec .section-eyebrow::after { display: none; }
+        .cta-sec .section-body { max-width: 440px; margin: 0 auto 36px; }
+        .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        /* ═══════════════ FLOATING ═══════════════ */
+        .floating-help { position: fixed; bottom: 24px; right: 24px; z-index: 999; }
+        .help-btn {
+            width: 46px; height: 46px; background: #ffd008; color: #000;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 1rem;
+            box-shadow: 0 4px 20px rgba(255,208,8,0.3); transition: all 0.2s;
+        }
+        .help-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(255,208,8,0.45); }
+
+        /* ═══════════════ SCROLL REVEAL ═══════════════ */
+        .reveal {
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+
+        /* ═══════════════ RESPONSIVE ═══════════════ */
+        @media (max-width: 900px) {
+            header { padding: 15px 25px; }
+            header.sticky { padding: 12px 25px; }
+            .logo img { height: 70px; }
+            header.sticky .logo img { height: 60px; }
+
+            .menu-toggle {
+                display: block; width: 22px; height: 18px;
+                position: relative; cursor: pointer; z-index: 1001;
+            }
+            .menu-toggle span {
+                display: block; width: 100%; height: 2px;
+                background: #fff; position: absolute; transition: 0.3s ease;
+            }
+            .menu-toggle span:nth-child(1) { top: 0; }
+            .menu-toggle span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+            .menu-toggle span:nth-child(3) { bottom: 0; }
+            .menu-toggle.active span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+
+            nav {
+                display: none; position: fixed;
+                top: 75px; left: 0; right: 0;
+                background: rgba(0,0,0,0.97); backdrop-filter: blur(10px);
+                flex-direction: column; align-items: flex-start;
+                padding: 20px 25px; gap: 0;
+                max-height: calc(100vh - 75px); overflow-y: auto;
+            }
+            nav.active { display: flex; }
+            nav > a, .dropdown > a {
+                padding: 15px 0; width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            nav > a::after, .dropdown > a::before { display: none; }
+            .dropdown { width: 100%; }
+            .dropdown-menu {
+                position: static !important; transform: none !important;
+                opacity: 0 !important; visibility: hidden !important;
+                max-height: 0 !important; overflow: hidden !important;
+                transition: max-height 0.4s ease, opacity 0.3s ease !important;
+                box-shadow: none !important; border-radius: 0 !important;
+                background: rgba(26,26,46,0.8) !important;
+                width: 100% !important; min-width: auto !important;
+            }
+            .dropdown.active .dropdown-menu {
+                opacity: 1 !important; visibility: visible !important;
+                max-height: 600px !important; margin-top: 5px !important;
+            }
+            .dropdown-menu a { color: #fff !important; background: transparent !important; padding: 12px 30px !important; }
+            .dropdown-menu a:hover { background: rgba(255,208,8,0.12) !important; color: #ffd008 !important; }
+            .dropdown.active > a::after { transform: rotate(180deg); }
+            .btn-rfq { margin-top: 12px; }
+
+            .services-sec, .conventional-sec, .scope-sec, .cta-sec { padding: 80px 0; }
+            .services-intro { flex-direction: column; align-items: flex-start; }
+            .service-row { grid-template-columns: 52px 1fr; padding: 28px 24px; gap: 16px; }
+            .svc-icon { display: none; }
+            .conv-layout { grid-template-columns: 1fr; gap: 44px; }
+            .scope-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 580px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .scope-grid { grid-template-columns: 1fr; }
+            .conv-visual { grid-template-columns: 1fr; }
+            .conv-card:first-child { grid-column: span 1; }
+            .cta-btns { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- HEADER -->
+    <header id="header">
+        <a href="index.html" class="logo">
+            <img src="assets/img/logo.png" alt="RB Spectra Logo">
+        </a>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span><span></span><span></span>
+        </div>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <div class="dropdown">
+                <a>About</a>
+                <div class="dropdown-menu">
+                    <a href="index.html#about">Company Profile</a>
+                    <a href="index.html#about">Our Team</a>
+                    <a href="index.html#about">Vision &amp; Mission</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a>Services/Products</a>
+                <div class="dropdown-menu">
+                    <a href="cabin.html">Temporary Living Quarters (Cabin)</a>
+                    <a href="vibration.html">Vibration Monitoring System</a>
+                    <a href="motor.html">Electrical Motor Division</a>
+                    <a href="machining.html" class="active">On-site Machining</a>
+                    <a href="index.html#services">Electrical &amp; Instrument</a>
+                    <a href="index.html#services">LQ Fabrication</a>
+                    <a href="index.html#services">Asset Performance Management</a>
+                    <a href="index.html#services">Thermography Inspection</a>
+                    <a href="index.html#services">Condition Based Monitoring</a>
+                    <a href="index.html#services">Mechanical &amp; Vessel Fabrication</a>
+                    <a href="index.html#services">Conventional Machine Shop</a>
+                </div>
+            </div>
+            <a href="index.html#contact" class="btn-rfq">Request For Quotation</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="main-content">
+        <div class="hero-bg"></div>
+        <div class="hero-lines"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">On-Site Machining Services</div>
+            <h1>Machining Solutions<br>at <em>Your Location</em></h1>
+            <p class="hero-desc">Directly addressing machining needs at the equipment site — ideal for structures too large or immobile to transport. Our portable machines deliver workshop-grade precision, anywhere.</p>
+            <div class="hero-btns">
+                <a href="#services" class="btn-primary">View Services &nbsp;<i class="fas fa-arrow-down"></i></a>
+                <a href="index.html#contact" class="btn-ghost">Request Quotation &nbsp;<i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-sec" id="services">
+        <div class="container">
+            <div class="services-intro">
+                <div class="reveal">
+                    <div class="section-eyebrow">On-Site Capabilities</div>
+                    <h2 class="section-title">Our Core Services</h2>
+                </div>
+                <p class="section-body reveal reveal-d1">Precision machining delivered at your site — reducing downtime, transport costs, and operational disruption.</p>
+            </div>
+            <div class="services-list">
+                <div class="service-row reveal">
+                    <div class="svc-num">01</div>
+                    <div class="svc-body">
+                        <h3 class="svc-title">Flange Resurfacing</h3>
+                        <p class="svc-text">On-site machining that reduces downtime and cost by allowing plant equipment to be machined at your premises. Our lightweight, portable machines deliver finishing, tolerance, and accuracy matched to conventional machining — even in the most challenging locations.</p>
+                        <div class="svc-tags">
+                            <span class="svc-tag">0–120" Diameter</span>
+                            <span class="svc-tag">Portable Equipment</span>
+                            <span class="svc-tag">High Precision</span>
+                        </div>
+                    </div>
+                    <div class="svc-icon"><i class="fas fa-circle-notch"></i></div>
+                </div>
+                <div class="service-row reveal reveal-d1">
+                    <div class="svc-num">02</div>
+                    <div class="svc-body">
+                        <h3 class="svc-title">Pipe Cold Cutting &amp; Beveling</h3>
+                        <p class="svc-text">Designed for both workshop and onsite applications, with a split-frame body that allows installation at any point along the pipeline. Capable of cutting and beveling pipes across a wide diameter range without hot work requirements.</p>
+                        <div class="svc-tags">
+                            <span class="svc-tag">1"–43" Diameter</span>
+                            <span class="svc-tag">Split-Frame Design</span>
+                            <span class="svc-tag">No Hot Work</span>
+                        </div>
+                    </div>
+                    <div class="svc-icon"><i class="fas fa-cut"></i></div>
+                </div>
+                <div class="service-row reveal reveal-d2">
+                    <div class="svc-num">03</div>
+                    <div class="svc-body">
+                        <h3 class="svc-title">Hydraulic Torque Wrench &amp; Bolt Tensioning</h3>
+                        <p class="svc-text">Specifically designed for extremely low-height access applications. Our hydraulic torque wrenches offer a cost-efficient solution for a wide range of bolt tightening tasks, ensuring consistent and measurable torque accuracy.</p>
+                        <div class="svc-tags">
+                            <span class="svc-tag">Low Clearance Access</span>
+                            <span class="svc-tag">Wide Bolt Range</span>
+                        </div>
+                    </div>
+                    <div class="svc-icon"><i class="fas fa-bolt"></i></div>
+                </div>
+                <div class="service-row reveal reveal-d3">
+                    <div class="svc-num">04</div>
+                    <div class="svc-body">
+                        <h3 class="svc-title">Gantry Milling</h3>
+                        <p class="svc-text">The milling machine is mounted directly onto the workpiece, eliminating the need for transport or dismantling. Results are equivalent to those achieved in a workshop, with significant savings in time and cost — regardless of the location's difficulty.</p>
+                        <div class="svc-tags">
+                            <span class="svc-tag">In-Situ Mounting</span>
+                            <span class="svc-tag">Flat Surface Milling</span>
+                            <span class="svc-tag">Workshop-Grade Output</span>
+                        </div>
+                    </div>
+                    <div class="svc-icon"><i class="fas fa-cogs"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONVENTIONAL MACHINING -->
+    <section class="conventional-sec">
+        <div class="container">
+            <div class="conv-layout">
+                <div>
+                    <div class="reveal">
+                        <div class="section-eyebrow">Workshop-Based</div>
+                        <h2 class="section-title">Conventional Machining</h2>
+                    </div>
+                    <p class="section-body reveal reveal-d1" style="margin-bottom: 0;">Our workshop offerings encompass standard machining tools and equipment — lathes, milling machines, and grinding tools — alongside metal spray, painting, and blasting services. Ideal for smaller components or those that can be conveniently transported to our facility.</p>
+                    <div class="conv-tags reveal reveal-d2">
+                        <span class="conv-tag">Lathes</span>
+                        <span class="conv-tag">Milling Machines</span>
+                        <span class="conv-tag">Grinding Tools</span>
+                        <span class="conv-tag">Metal Spray</span>
+                        <span class="conv-tag">Painting</span>
+                        <span class="conv-tag">Blasting</span>
+                    </div>
+                </div>
+                <div class="conv-visual reveal reveal-d2">
+                    <div class="conv-card">
+                        <div class="conv-card-icon"><i class="fas fa-industry"></i></div>
+                        <div class="conv-card-title">Full Workshop Facility</div>
+                        <p class="conv-card-text">Equipped with standard tooling for precision shaping, cutting, and finishing of components to specification.</p>
+                    </div>
+                    <div class="conv-card">
+                        <div class="conv-card-icon"><i class="fas fa-spray-can"></i></div>
+                        <div class="conv-card-title">Surface Treatment</div>
+                        <p class="conv-card-text">Metal arc wire spray, blasting and painting services available.</p>
+                    </div>
+                    <div class="conv-card">
+                        <div class="conv-card-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="conv-card-title">Quality Assured</div>
+                        <p class="conv-card-text">All work carried out to required tolerances with full quality oversight.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCOPE OF WORKS -->
+    <section class="scope-sec">
+        <div class="container">
+            <div class="scope-intro reveal">
+                <div class="section-eyebrow">Full Capabilities</div>
+                <h2 class="section-title">Scope of Works</h2>
+            </div>
+            <div class="scope-grid">
+                <div class="scope-item reveal"><div class="scope-dot"></div>Shop Balancing</div>
+                <div class="scope-item reveal reveal-d1"><div class="scope-dot"></div>Rotation Skimming</div>
+                <div class="scope-item reveal reveal-d2"><div class="scope-dot"></div>Rotation Fabrication</div>
+                <div class="scope-item reveal reveal-d1"><div class="scope-dot"></div>Shaft Repair</div>
+                <div class="scope-item reveal reveal-d2"><div class="scope-dot"></div>Metal Arc Wire Spray</div>
+                <div class="scope-item reveal reveal-d3"><div class="scope-dot"></div>Surface Machining</div>
+                <div class="scope-item reveal reveal-d2"><div class="scope-dot"></div>Hydraulic Press &amp; Puller</div>
+                <div class="scope-item reveal reveal-d3"><div class="scope-dot"></div>Painting Remover &amp; Curing</div>
+                <div class="scope-item reveal reveal-d3"><div class="scope-dot"></div>Blasting &amp; Painting</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-sec">
+        <div class="container">
+            <div class="section-eyebrow reveal">Get In Touch</div>
+            <h2 class="section-title reveal reveal-d1">Ready to Discuss<br>Your Requirements?</h2>
+            <p class="section-body reveal reveal-d2">Contact our engineering team for a detailed quotation on any on-site or conventional machining requirements.</p>
+            <div class="cta-btns reveal reveal-d3">
+                <a href="index.html#contact" class="btn-primary">Request For Quotation &nbsp;<i class="fas fa-arrow-right"></i></a>
+                <a href="mailto:info@rbsgroup.my" class="btn-ghost">Email Us &nbsp;<i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING HELP -->
+    <div class="floating-help">
+        <a href="mailto:info@rbsgroup.my" class="help-btn" title="Contact Us">
+            <i class="fas fa-comments"></i>
+        </a>
+    </div>
+
+    <script>
+        // Header sticky
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('sticky', window.scrollY > 80);
+        });
+
+        // Mobile menu
+        const toggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('mainNav');
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+        document.addEventListener('click', e => {
+            if (!toggle.contains(e.target) && !nav.contains(e.target)) {
+                toggle.classList.remove('active');
+                nav.classList.remove('active');
+            }
+        });
+        document.querySelectorAll('.dropdown').forEach(d => {
+            d.querySelector('a').addEventListener('click', e => {
+                if (window.innerWidth <= 900) {
+                    e.preventDefault();
+                    d.classList.toggle('active');
+                }
+            });
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

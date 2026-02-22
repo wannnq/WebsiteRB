@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request For Quotation — RB Spectra</title>
+    <meta name="description" content="Submit your Request For Quotation to RB Spectra — Oil & Gas Services Malaysia.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        const EMAILJS_PUBLIC_KEY  = "Rc0IQNSHAw9fQS-8n";
+        const EMAILJS_SERVICE_ID  = "service_xdj6bzj";
+        const EMAILJS_TEMPLATE_ID = "template_9ne9nxn";
+        (function(){ emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); })();
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            min-height: 100vh;
+        }
+        h1,h2,h3,h4,h5,h6,.logo,nav,.btn { font-family: 'Montserrat', sans-serif; }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed; top: 0; width: 100%;
+            padding: 15px 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            background: rgba(0,0,0,.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,208,8,.1);
+        }
+        .logo img { height: 75px; transition: .3s; }
+        nav { display: flex; gap: 20px; align-items: center; }
+        nav a {
+            color: #fff; text-decoration: none; font-weight: 500;
+            font-size: .85rem; transition: color .3s; white-space: nowrap;
+            letter-spacing: .3px; padding: 10px 0; position: relative;
+        }
+        nav a::after {
+            content: ''; position: absolute; bottom: 8px; left: 0;
+            width: 0; height: 2px; background: #ffd008; transition: width .3s;
+        }
+        nav a:hover { color: #ffd008; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a.active { color: #ffd008; }
+        .menu-toggle { display: none; }
+
+        /* ===== HERO MINI ===== */
+        .rfq-hero {
+            padding-top: 110px;
+            padding-bottom: 60px;
+            background:
+                radial-gradient(ellipse at 30% 40%, rgba(255,208,8,.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 60%, rgba(10,60,120,.5) 0%, transparent 60%),
+                linear-gradient(160deg, #050d1e 0%, #0a1430 60%, #040c20 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .rfq-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffd008' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .rfq-hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 0 40px; }
+        .rfq-eyebrow {
+            font-size: .6rem; letter-spacing: 4px; text-transform: uppercase;
+            color: #ffd008; margin-bottom: 16px;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+        }
+        .rfq-eyebrow::before, .rfq-eyebrow::after {
+            content: ''; flex: 1; max-width: 60px; height: 1px; background: rgba(255,208,8,.4);
+        }
+        .rfq-hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800; color: #fff; line-height: 1.2;
+            margin-bottom: 16px; letter-spacing: -.5px;
+        }
+        .rfq-hero p {
+            font-size: .92rem; color: rgba(180,200,255,.75); line-height: 1.8; margin-bottom: 0;
+        }
+        .rfq-badges {
+            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px;
+        }
+        .rfq-badge {
+            display: flex; align-items: center; gap: 7px;
+            padding: 8px 18px; background: rgba(255,208,8,.08);
+            border: 1px solid rgba(255,208,8,.25); border-radius: 30px;
+            font-size: .75rem; font-weight: 600; color: rgba(255,255,255,.8);
+            font-family: 'Montserrat', sans-serif;
+        }
+        .rfq-badge span { color: #ffd008; }
+
+        /* ===== MAIN CONTENT ===== */
+        .rfq-main {
+            background: linear-gradient(180deg, #040c20 0%, #071028 100%);
+            padding: 70px 0 100px;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+
+        /* ===== FORM CARD ===== */
+        .rfq-card {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,208,8,.2);
+            border-radius: 24px;
+            padding: 52px 56px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.4);
+        }
+        .rfq-card-header {
+            display: flex; align-items: center; gap: 16px; margin-bottom: 40px;
+            padding-bottom: 28px; border-bottom: 1px solid rgba(255,208,8,.1);
+        }
+        .rfq-card-icon {
+            width: 56px; height: 56px; flex-shrink: 0;
+            background: rgba(255,208,8,.1); border: 1px solid rgba(255,208,8,.3);
+            border-radius: 14px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.6rem;
+        }
+        .rfq-card-header h2 {
+            font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 4px;
+        }
+        .rfq-card-header p { font-size: .82rem; color: rgba(180,200,255,.65); }
+
+        /* Form */
+        .form-section-title {
+            font-size: .65rem; letter-spacing: 2.5px; text-transform: uppercase;
+            color: rgba(255,208,8,.7); font-weight: 700; margin-bottom: 18px; margin-top: 32px;
+            font-family: 'Montserrat', sans-serif; display: flex; align-items: center; gap: 10px;
+        }
+        .form-section-title::after {
+            content: ''; flex: 1; height: 1px; background: rgba(255,208,8,.15);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 0; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+        .form-group label {
+            font-size: .72rem; font-weight: 700; color: rgba(255,208,8,.85);
+            text-transform: uppercase; letter-spacing: .8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,208,8,.2);
+            border-radius: 12px; padding: 13px 18px;
+            color: #fff; font-size: .88rem;
+            font-family: 'Nunito', sans-serif; outline: none; transition: .25s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ffd008; background: rgba(255,208,8,.05);
+            box-shadow: 0 0 0 3px rgba(255,208,8,.1);
+        }
+        .form-group select option { background: #0a1430; }
+        .form-group textarea { resize: vertical; min-height: 130px; }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: rgba(255,255,255,.3); }
+
+        /* Status */
+        #rfq-status {
+            display: none; padding: 16px 20px; border-radius: 12px;
+            font-size: .85rem; font-weight: 600; margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif; text-align: center;
+        }
+        #rfq-status.success {
+            background: rgba(0,200,100,.12); border: 1px solid rgba(0,200,100,.35);
+            color: #00e676; display: block;
+        }
+        #rfq-status.error {
+            background: rgba(255,60,60,.1); border: 1px solid rgba(255,60,60,.3);
+            color: #ff6b6b; display: block;
+        }
+
+        /* Submit */
+        .form-submit-wrap { margin-top: 32px; }
+        .form-submit {
+            width: 100%; padding: 16px;
+            background: linear-gradient(135deg, #ffd008, #ffb700);
+            color: #000; border: none; border-radius: 50px;
+            font-weight: 800; font-size: .92rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: .8px; cursor: pointer; transition: .3s;
+        }
+        .form-submit:hover {
+            background: #fff; transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(255,208,8,.4);
+        }
+        .form-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+        .form-note {
+            text-align: center; margin-top: 16px;
+            font-size: .76rem; color: rgba(180,210,255,.45);
+        }
+
+        /* ===== CONTACT STRIP ===== */
+        .contact-strip {
+            max-width: 900px; margin: 40px auto 0; padding: 0 40px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+        }
+        .contact-strip-item {
+            display: flex; align-items: center; gap: 14px;
+            padding: 18px 20px;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,208,8,.12);
+            border-radius: 14px; transition: .3s;
+        }
+        .contact-strip-item:hover { border-color: rgba(255,208,8,.4); background: rgba(255,208,8,.05); }
+        .contact-strip-icon {
+            width: 40px; height: 40px; flex-shrink: 0;
+            background: rgba(255,208,8,.1); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 1rem;
+        }
+        .contact-strip-label { font-size: .62rem; color: rgba(255,208,8,.7); font-weight: 700; text-transform: uppercase; letter-spacing: .8px; font-family: 'Montserrat', sans-serif; margin-bottom: 3px; }
+        .contact-strip-val { font-size: .82rem; color: rgba(255,255,255,.8); }
+        .contact-strip-val a { color: rgba(255,255,255,.8); text-decoration: none; transition: .2s; }
+        .contact-strip-val a:hover { color: #ffd008; }
+
+        /* ===== FOOTER ===== */
+        .footer-mini {
+            background: #050d1e;
+            border-top: 1px solid rgba(255,255,255,.06);
+            padding: 22px 40px; text-align: center;
+            color: rgba(255,255,255,.3); font-size: .78rem; margin-top: 80px;
+        }
+        .footer-mini span { color: rgba(255,208,8,.6); }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:900px) {
+            header { padding: 14px 24px; }
+            .logo img { height: 60px; }
+            .menu-toggle {
+                display: block; width: 22px; height: 18px;
+                position: relative; cursor: pointer; z-index: 1001;
+            }
+            .menu-toggle span { display: block; width: 100%; height: 2px; background: #fff; position: absolute; transition: .3s; }
+            .menu-toggle span:nth-child(1) { top: 0; }
+            .menu-toggle span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+            .menu-toggle span:nth-child(3) { bottom: 0; }
+            .menu-toggle.active span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+            nav {
+                display: none; position: fixed;
+                top: 70px; left: 0; right: 0;
+                background: rgba(0,0,0,.98); backdrop-filter: blur(10px);
+                flex-direction: column; align-items: flex-start;
+                padding: 18px 24px; gap: 0;
+                max-height: calc(100vh - 70px); overflow-y: auto;
+            }
+            nav.active { display: flex; }
+            nav a { padding: 13px 0; width: 100%; border-bottom: 1px solid rgba(255,255,255,.08); }
+            .rfq-hero { padding-top: 90px; }
+            .rfq-card { padding: 32px 24px; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-strip { grid-template-columns: 1fr; }
+            .container { padding: 0 24px; }
+            .contact-strip { padding: 0 24px; }
+        }
+
+        @media(max-width:600px) {
+            .rfq-card { padding: 24px 18px; border-radius: 16px; }
+            .rfq-hero-inner { padding: 0 20px; }
+            .rfq-badges { gap: 8px; }
+            .rfq-badge { font-size: .7rem; padding: 7px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="RB Spectra Logo"></a>
+        <div class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></div>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#news">News</a>
+            <a href="index.html#contact-sec">Contact</a>
+            <a href="partners.html">Partners</a>
+            <a href="rfq.html" class="active">Request For Quotation</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="rfq-hero">
+        <div class="rfq-hero-inner">
+            <div class="rfq-eyebrow">RB Spectra</div>
+            <h1>Request For<br>Quotation</h1>
+            <p>Isi borang di bawah dan pasukan kami akan menghubungi anda dalam masa <strong style="color:#ffd008;">1–2 hari bekerja</strong> dengan sebutharga terbaik.</p>
+            <div class="rfq-badges">
+                <div class="rfq-badge"><span>✓</span> Respons Pantas</div>
+                <div class="rfq-badge"><span>✓</span> Sebutharga Percuma</div>
+                <div class="rfq-badge"><span>✓</span> 11 Servis Tersedia</div>
+                <div class="rfq-badge"><span>✓</span> 20+ Tahun Pengalaman</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN FORM -->
+    <div class="rfq-main">
+        <div class="container">
+
+            <div class="rfq-card">
+                <div class="rfq-card-header">
+                    <div class="rfq-card-icon">📋</div>
+                    <div>
+                        <h2>Borang Permintaan Sebutharga</h2>
+                        <p>Medan bertanda * adalah wajib diisi</p>
+                    </div>
+                </div>
+
+                <!-- Status message -->
+                <div id="rfq-status"></div>
+
+                <!-- MAKLUMAT PERIBADI -->
+                <div class="form-section-title">Maklumat Pemohon</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="rfq-name" placeholder="Nama penuh anda">
+                    </div>
+                    <div class="form-group">
+                        <label>Company *</label>
+                        <input type="text" id="rfq-company" placeholder="Nama syarikat">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="rfq-email" placeholder="email@syarikat.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="rfq-phone" placeholder="+60 xxx xxx xxxx">
+                    </div>
+                </div>
+
+                <!-- SERVIS -->
+                <div class="form-section-title">Servis Diperlukan</div>
+                <div class="form-group">
+                    <label>Service Required *</label>
+                    <select id="rfq-service">
+                        <option value="">— Pilih Servis —</option>
+                        <option>Temporary Living Quarters (Cabin)</option>
+                        <option>Vibration Monitoring System</option>
+                        <option>Electrical Motor Division</option>
+                        <option>On-Site Machining</option>
+                        <option>Electrical &amp; Instrument</option>
+                        <option>LQ Fabrication</option>
+                        <option>Asset Performance Management</option>
+                        <option>Thermography Inspection</option>
+                        <option>Condition Based Monitoring</option>
+                        <option>Mechanical &amp; Vessel Fabrication</option>
+                        <option>Conventional Machine Shop</option>
+                    </select>
+                </div>
+
+                <!-- PROJECT DETAILS -->
+                <div class="form-section-title">Maklumat Projek</div>
+                <div class="form-group">
+                    <label>Project Details</label>
+                    <textarea id="rfq-message" placeholder="Huraikan keperluan projek anda — lokasi, skop kerja, jadual, dan maklumat lain yang berkaitan..."></textarea>
+                </div>
+
+                <div class="form-submit-wrap">
+                    <button class="form-submit" id="rfq-submit" type="button">
+                        Hantar Request For Quotation →
+                    </button>
+                    <p class="form-note">Maklumat anda adalah sulit dan tidak akan dikongsi dengan pihak ketiga.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Strip -->
+        <div class="contact-strip">
+            <div class="contact-strip-item">
+                <div class="contact-strip-icon">📞</div>
+                <div>
+                    <div class="contact-strip-label">Telefon</div>
+                    <div class="contact-strip-val">
+                        <a href="tel:+6098266996">+609 826 6996</a><br>
+                        <a href="tel:+6098261584">+609 826 1584</a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-strip-item">
+                <div class="contact-strip-icon">✉️</div>
+                <div>
+                    <div class="contact-strip-label">E-mel</div>
+                    <div class="contact-strip-val"><a href="mailto:admin@rbspectra.com">admin@rbspectra.com</a></div>
+                </div>
+            </div>
+            <div class="contact-strip-item">
+                <div class="contact-strip-icon">🕐</div>
+                <div>
+                    <div class="contact-strip-label">Waktu Operasi</div>
+                    <div class="contact-strip-val">Isnin–Jumaat: 8am–5:30pm<br>Sabtu: 8am–1pm</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-mini">
+        <p>&copy; <span id="fyear"></span> <span>RB Spectra Sdn. Bhd.</span> — All rights reserved. | <a href="index.html" style="color:rgba(255,208,8,.6);text-decoration:none;">← Kembali ke Laman Utama</a></p>
+    </div>
+
+    <script>
+        // Footer year
+        document.getElementById('fyear').textContent = new Date().getFullYear();
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav    = document.getElementById('mainNav');
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mainNav.classList.toggle('active');
+        });
+        document.addEventListener('click', e => {
+            if (!menuToggle.contains(e.target) && !mainNav.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+            }
+        });
+
+        // RFQ Submit
+        document.getElementById('rfq-submit').addEventListener('click', function () {
+            const btn      = this;
+            const statusEl = document.getElementById('rfq-status');
+
+            const name    = document.getElementById('rfq-name').value.trim();
+            const company = document.getElementById('rfq-company').value.trim();
+            const email   = document.getElementById('rfq-email').value.trim();
+            const phone   = document.getElementById('rfq-phone').value.trim();
+            const service = document.getElementById('rfq-service').value;
+            const message = document.getElementById('rfq-message').value.trim();
+
+            // Validasi
+            if (!name || !company || !email || !service) {
+                statusEl.className = 'error';
+                statusEl.textContent = '⚠️ Sila isi semua medan bertanda * (Nama, Syarikat, Email, Servis).';
+                statusEl.style.display = 'block';
+                statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                statusEl.className = 'error';
+                statusEl.textContent = '⚠️ Sila masukkan alamat email yang sah.';
+                statusEl.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '⏳ Menghantar...';
+            statusEl.style.display = 'none';
+            statusEl.className = '';
+
+            const templateParams = {
+                from_name : name,
+                company   : company,
+                reply_to  : email,
+                phone     : phone || 'Tidak diberikan',
+                service   : service,
+                message   : message || 'Tiada maklumat tambahan.',
+                to_email  : 'hazwafirdaus05@gmail.com'
+            };
+
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                .then(function () {
+                    statusEl.className = 'success';
+                    statusEl.textContent = '✅ Permintaan berjaya dihantar! Kami akan menghubungi anda dalam masa 1–2 hari bekerja.';
+                    statusEl.style.display = 'block';
+                    statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                    document.getElementById('rfq-name').value    = '';
+                    document.getElementById('rfq-company').value = '';
+                    document.getElementById('rfq-email').value   = '';
+                    document.getElementById('rfq-phone').value   = '';
+                    document.getElementById('rfq-service').value = '';
+                    document.getElementById('rfq-message').value = '';
+
+                    btn.disabled    = false;
+                    btn.textContent = 'Hantar Request For Quotation →';
+                })
+                .catch(function (err) {
+                    statusEl.className = 'error';
+                    statusEl.textContent = '❌ Gagal menghantar. Sila cuba lagi atau hubungi kami terus melalui telefon/email.';
+                    statusEl.style.display = 'block';
+                    statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    console.error('EmailJS error:', err);
+                    btn.disabled    = false;
+                    btn.textContent = 'Hantar Request For Quotation →';
+                });
+        });
+    </script>
+</body>
+</html>
