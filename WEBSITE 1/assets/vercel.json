@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/WEBSITE 1/$1" }
+    { "source": "/(.*)", "destination": "/WEBSITE%201/$1" }
   ]
 }
